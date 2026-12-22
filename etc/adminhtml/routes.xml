@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @license GPL-2.0-or-later
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route id="vetter" frontName="vetter">
+            <module name="Vetter_Blocklist" before="Magento_Backend"/>
+        </route>
+    </router>
+</config>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @license GPL-2.0-or-later
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="admin_system_config_changed_section_vetter">
+        <observer name="vetter_blocklist_config_saved" instance="Vetter\Blocklist\Observer\ConfigSaved"/>
+    </event>
+</config>

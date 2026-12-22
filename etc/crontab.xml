@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @license GPL-2.0-or-later
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="vetter_blocklist_refresh" instance="Vetter\Blocklist\Cron\Refresh" method="execute">
+            <schedule>17 * * * *</schedule>
+        </job>
+    </group>
+</config>

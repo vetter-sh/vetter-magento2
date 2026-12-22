@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @license GPL-2.0-or-later
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Global so it applies to frontend, adminhtml, webapi_rest, webapi_soap and graphql. -->
+    <type name="Magento\Framework\App\FrontControllerInterface">
+        <plugin name="vetter_blocklist" type="Vetter\Blocklist\Plugin\FrontControllerPlugin" sortOrder="-1000"/>
+    </type>
+    <type name="Vetter\Blocklist\Model\Guard">
+        <arguments>
+            <argument name="adminSession" xsi:type="object">Magento\Backend\Model\Auth\Session\Proxy</argument>
+            <argument name="updater" xsi:type="object">Vetter\Blocklist\Model\Updater\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="vetter_refresh" xsi:type="object">Vetter\Blocklist\Console\Command\RefreshCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Vetter\Blocklist\Console\Command\RefreshCommand">
+        <arguments>
+            <argument name="updater" xsi:type="object">Vetter\Blocklist\Model\Updater\Proxy</argument>
+        </arguments>
+    </type>
+</config>

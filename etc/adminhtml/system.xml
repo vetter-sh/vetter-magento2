@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @license GPL-2.0-or-later
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="vetter"
+                 translate="label"
+                 type="text"
+                 sortOrder="300"
+                 showInDefault="1"
+                 showInWebsite="0"
+                 showInStore="0">
+            <label>Vetter</label>
+            <tab>security</tab>
+            <resource>Vetter_Blocklist::config</resource>
+            <group id="general"
+                   translate="label comment"
+                   type="text"
+                   sortOrder="10"
+                   showInDefault="1"
+                   showInWebsite="0"
+                   showInStore="0">
+                <label>Vetter Blocklist</label>
+                <comment><![CDATA[Refuses requests from addresses on the free
+                    <a href="https://vetter.sh" target="_blank" rel="noopener">Vetter</a> IP list.
+                    The list is downloaded from vetter.sh every hour; nothing about this store or its visitors
+                    is sent. List data terms:
+                    <a href="https://vetter.sh/terms.html" target="_blank" rel="noopener">vetter.sh/terms.html</a>.
+                ]]></comment>
+                <field id="enabled"
+                       translate="label"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Enable Vetter</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Nothing is downloaded until this is set to Yes.</comment>
+                </field>
+                <field id="list"
+                       translate="label"
+                       type="select"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>List</label>
+                    <source_model>Vetter\Blocklist\Model\Config\Source\ListOptions</source_model>
+                </field>
+                <field id="custom_url"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Custom list URL</label>
+                    <backend_model>Vetter\Blocklist\Model\Config\Backend\CustomUrl</backend_model>
+                    <comment>Paste your Vetter Pro list URL (vetter.sh/pro/…) or any list with one IP or CIDR range
+                        per line.</comment>
+                    <depends>
+                        <field id="list">custom</field>
+                    </depends>
+                </field>
+                <field id="scope"
+                       translate="label comment"
+                       type="radios"
+                       sortOrder="40"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Protect</label>
+                    <source_model>Vetter\Blocklist\Model\Config\Source\Scope</source_model>
+                    <comment>Whole site also blocks listed addresses from reading pages.
+                        Pages served by Varnish or a CDN cache never reach Magento; block at that level too.</comment>
+                </field>
+                <field id="allow_list"
+                       translate="label comment"
+                       type="textarea"
+                       sortOrder="50"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Allow list</label>
+                    <backend_model>Vetter\Blocklist\Model\Config\Backend\AllowList</backend_model>
+                    <comment>One IP or CIDR range per line; # comments allowed. These addresses are never refused.
+                        The client IP is REMOTE_ADDR, or the proxy header configured for Magento RemoteAddress
+                        when the request comes from a local, private or trusted proxy, or from Cloudflare when
+                        Behind Cloudflare is Yes (see the README).</comment>
+                </field>
+                <field id="behind_cloudflare"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="55"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Behind Cloudflare</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Set to Yes only if your store uses Cloudflare. Check 'Your IP' in the status block:
+                        if it shows a Cloudflare address, set this to Yes.</comment>
+                </field>
+                <field id="status" translate="label" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Status</label>
+                    <frontend_model>Vetter\Blocklist\Block\Adminhtml\System\Config\Status</frontend_model>
+                </field>
+                <field id="refresh"
+                       translate="label"
+                       sortOrder="70"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Refresh</label>
+                    <frontend_model>Vetter\Blocklist\Block\Adminhtml\System\Config\RefreshButton</frontend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

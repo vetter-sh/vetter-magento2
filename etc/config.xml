@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @license GPL-2.0-or-later
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <vetter>
+            <general>
+                <enabled>0</enabled>
+                <list>all-7d</list>
+                <custom_url/>
+                <scope>forms</scope>
+                <allow_list/>
+                <behind_cloudflare>0</behind_cloudflare>
+            </general>
+        </vetter>
+    </default>
+</config>
