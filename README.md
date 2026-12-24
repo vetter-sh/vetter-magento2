@@ -22,10 +22,9 @@ Loopback and private addresses, and anything on your allow list, are never refus
 
 ## Install
 
-With Composer (recommended). The package is not on Packagist yet, so add the GitHub repository first:
+With Composer (recommended):
 
 ```bash
-composer config repositories.vetter vcs https://github.com/vetter-sh/vetter-magento2
 composer require vetter/module-blocklist:^1.0
 bin/magento module:enable Vetter_Blocklist
 bin/magento setup:upgrade
