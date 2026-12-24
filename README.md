@@ -4,7 +4,7 @@ Refuses logins, form submissions, API calls and card-testing attempts from IP ad
 [Vetter](https://vetter.sh) blocklist. The list holds addresses seen attacking real servers, websites
 and decoys, and is updated every hour.
 
-- Module: `Vetter_Blocklist` · Composer package: `vetter-sh/module-blocklist`
+- Module: `Vetter_Blocklist` · Composer package: `vetter/module-blocklist`
 - Magento Open Source / Adobe Commerce 2.4.7 and 2.4.8, PHP 8.2 to 8.4
 - License: GPL-2.0-or-later (the code). The list data has its own terms: free on your own systems,
   no resale or republishing. See <https://vetter.sh/terms.html>.
@@ -26,7 +26,7 @@ With Composer (recommended). The package is not on Packagist yet, so add the Git
 
 ```bash
 composer config repositories.vetter vcs https://github.com/vetter-sh/vetter-magento2
-composer require vetter-sh/module-blocklist:^1.0
+composer require vetter/module-blocklist:^1.0
 bin/magento module:enable Vetter_Blocklist
 bin/magento setup:upgrade
 bin/magento setup:di:compile        # production mode only
@@ -194,7 +194,7 @@ the address that was checked. On any failure the last good list is kept.
 ## Privacy
 
 The module downloads the list from vetter.sh hourly; it sends nothing about your site or visitors.
-vetter.sh sees the server's IP address and the User-Agent `Vetter-Magento/1.0.1 (+https://vetter.sh)`.
+vetter.sh sees the server's IP address and the User-Agent `Vetter-Magento/1.0.2 (+https://vetter.sh)`.
 Requests are a single HTTPS GET with TLS verification and, after the first download, `If-None-Match` /
 `If-Modified-Since` so an unchanged list costs almost nothing.
 
@@ -204,6 +204,11 @@ Visitors who are refused are told to check their address at <https://vetter.sh> 
 delist@vetter.sh.
 
 ## Changelog
+
+### 1.0.2
+
+- The Composer package is now `vetter/module-blocklist` (was `vetter-sh/module-blocklist`), the same vendor
+  as the other Vetter modules. No code changes.
 
 ### 1.0.1
 

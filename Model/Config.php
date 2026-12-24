@@ -13,7 +13,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
  */
 class Config
 {
-    public const VERSION = '1.0.1';
+    public const VERSION = '1.0.2';
     public const USER_AGENT = 'Vetter-Magento/' . self::VERSION . ' (+https://vetter.sh)';
 
     public const XML_ENABLED = 'vetter/general/enabled';
